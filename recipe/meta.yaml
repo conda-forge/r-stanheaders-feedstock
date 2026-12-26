@@ -1,20 +1,20 @@
-{% set version = "2.39.1.1" %}
+{% set version = "2.39.2" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-stanheaders
-  version: '{{ version|replace("-", "_") }}'
+  version: {{ version|replace("-", "_") }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/StanHeaders_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/StanHeaders/StanHeaders_{{ version }}.tar.gz
-  sha256: 025e433e64f94667f3649466a8c2d45da64af05308e884959dea09b71eada706
+  sha256: 34f6fb8b35c1c9ce1fc4a8f3eb929daad16f21cf52c3fa7f14bd0245a03cb3d1
   patches:
     - sundials_noprofile.patch  # [win]
 
 build:
-  number: 1
+  number: 0
   rpaths:
     - lib/R/lib/
     - lib/
